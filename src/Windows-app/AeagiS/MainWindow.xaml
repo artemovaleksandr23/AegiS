@@ -55,6 +55,24 @@
              MouseEnter="LoginButton_MouseEnter"
              MouseLeave="LoginButton_MouseLeave" FontSize="22"/>
         </Border>
+        
+        <Border x:Name="SecondButton" 
+        CornerRadius="28" 
+        Background="#595858"
+        Margin="645,142,266,491"
+        Padding="12">
+            <Button  Background="Transparent"
+             Tag="28"
+             Style="{StaticResource BorderLikeButton}"
+             Content="Регистрация"
+             BorderThickness="0" 
+             Height="51" 
+             VerticalAlignment="Center" 
+             Click="Button_Click"
+             MouseEnter="RegisterButton_MouseEnter"
+             MouseLeave="RegisterButton_MouseLeave" FontSize="22"/>
+
+        </Border>
 
 
     </Grid>
