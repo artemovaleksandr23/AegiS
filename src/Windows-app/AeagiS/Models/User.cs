@@ -8,5 +8,7 @@ namespace AeagiS.Models
 {
     class User
     {
+        public string Email { get; set; }
+        public string PasswordHash { get; set; }
     }
 }
