@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AeagiS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9637dfcc36f2615c87de7a65e0e0318e18b08b96")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ce7eebcf0f8283fefb97049d909b51eb566f233d")]
 [assembly: System.Reflection.AssemblyProductAttribute("AeagiS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AeagiS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
