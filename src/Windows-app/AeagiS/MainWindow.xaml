@@ -4,8 +4,13 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:AeagiS"
+        Background="#292929"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        WindowStyle="SingleBorderWindow"
+        Title="MainWindow" 
+        Height="720" Width="1280"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI">
     <Grid>
 
     </Grid>
