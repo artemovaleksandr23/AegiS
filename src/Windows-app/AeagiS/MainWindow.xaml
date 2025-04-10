@@ -73,6 +73,13 @@
              MouseLeave="RegisterButton_MouseLeave" FontSize="22"/>
 
         </Border>
+        <Button x:Name="RefreshButton" 
+        Content="Обновить" 
+        Width="100" 
+        Height="30" 
+        Margin="20" 
+        HorizontalAlignment="Left" 
+        VerticalAlignment="Top"/>
 
 
     </Grid>
