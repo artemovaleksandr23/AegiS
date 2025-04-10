@@ -8,14 +8,18 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using AeagiS;
 
 namespace AeagiS;
+
+
 
 /// <summary>
 /// Interaction logic for MainWindow.xaml
 /// </summary>
 public partial class MainWindow : Window
 {
+
     private readonly Color activeColor = (Color)ColorConverter.ConvertFromString("#FF7A7A7A");
     private readonly Color inactiveColor = (Color)ColorConverter.ConvertFromString("#FF595858");
     private readonly Color hoverColor = (Color)ColorConverter.ConvertFromString("#FF888888");
@@ -111,4 +115,7 @@ public partial class MainWindow : Window
             MessageBox.Show("Ошибка: пользователь уже существует или база данных недоступна.");
         }
     }
+
+
+
 }
