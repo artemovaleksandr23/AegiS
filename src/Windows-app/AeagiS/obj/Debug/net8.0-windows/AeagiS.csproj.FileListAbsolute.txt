@@ -1,0 +1,4 @@
+\\wsl.localhost\Ubuntu\home\mortem\Projects\aegis\src\Windows-app\AeagiS\obj\Debug\net8.0-windows\MainWindow.g.cs
+\\wsl.localhost\Ubuntu\home\mortem\Projects\aegis\src\Windows-app\AeagiS\obj\Debug\net8.0-windows\App.g.cs
+\\wsl.localhost\Ubuntu\home\mortem\Projects\aegis\src\Windows-app\AeagiS\obj\Debug\net8.0-windows\AeagiS_MarkupCompile.cache
+\\wsl.localhost\Ubuntu\home\mortem\Projects\aegis\src\Windows-app\AeagiS\obj\Debug\net8.0-windows\AeagiS_MarkupCompile.lref
