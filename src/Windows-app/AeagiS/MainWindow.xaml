@@ -11,7 +11,23 @@
         Height="720" Width="1280"
         WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI">
-    <Grid>
-
-    </Grid>
+    <Window.Resources>
+        <Style x:Key="BorderLikeButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="{TemplateBinding Tag}"
+                            Background="Transparent"
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
 </Window>
