@@ -22,14 +22,44 @@ namespace AeagiS
         public SplashScreen()
         {
             InitializeComponent();
-            string videoPath = @"\\wsl.localhost\Ubuntu\home\mortem\Projects\aegis\src\Windows-app\AeagiS\Resources";
-            MediaPlayer.Source = new Uri(videoPath, UriKind.RelativeOrAbsolute);
+            LoadVideo();
+        }
+        private void LoadVideo()
+        {
+            try
+            {
+                // Способ 1: Относительный путь (рекомендуется)
+                string videoPath = System.IO.Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory,
+                    "Resources",
+                    "1_2.mp4");
 
-            MediaPlayer.Play();
+                // Способ 2: Если добавили как ресурс
+                // string videoPath = "pack://application:,,,/Resources/1_2.mp4";
+
+                if (System.IO.File.Exists(videoPath))
+                {
+                    MediaPlayer.Source = new Uri(videoPath, UriKind.RelativeOrAbsolute);
+                    MediaPlayer.Play();
+                }
+                else
+                {
+                    ShowMainWindow(); // Если видео не найдено
+                }
+            }
+            catch
+            {
+                ShowMainWindow(); // При ошибках загрузки
+            }
         }
         private void MediaPlayer_MediaEnded(object sender, RoutedEventArgs e)
         {
-            MainWindow mainWindow = new MainWindow();
+            ShowMainWindow();
+        }
+
+        private void ShowMainWindow()
+        {
+            var mainWindow = new MainWindow();
             mainWindow.Show();
             this.Close();
         }

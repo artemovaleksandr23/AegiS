@@ -64,7 +64,7 @@
             <Button  Background="Transparent"
                  Tag="28"
                  Style="{StaticResource BorderLikeButton}"
-                    
+                 Content="Регистрация"
                  BorderThickness="0" 
                  Height="51" 
                  VerticalAlignment="Center" 

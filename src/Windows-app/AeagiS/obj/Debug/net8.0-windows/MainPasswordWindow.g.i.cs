@@ -53,7 +53,7 @@ namespace AeagiS {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/AeagiS;V1.0.0.0;component/mainpasswordwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/AeagiS;component/mainpasswordwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\MainPasswordWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
