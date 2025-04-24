@@ -1,67 +1,117 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.IO;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using System.Windows.Threading;
+using LibVLCSharp.Shared;
+using LibVLCSharp.WPF;
 
 namespace AeagiS
 {
-    /// <summary>
-    /// Логика взаимодействия для SplashScreen.xaml
-    /// </summary>
     public partial class SplashScreen : Window
     {
+        private readonly LibVLC _libVlc;
+        private Media? _media;
+        private bool _isClosing;
+
         public SplashScreen()
         {
+            // Инициализация LibVLC в UI-потоке
+            Core.Initialize();
+            _libVlc = new LibVLC("--no-osd", "--quiet");
+
             InitializeComponent();
-            LoadVideo();
+            Loaded += Window_Loaded;
         }
-        private void LoadVideo()
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             try
             {
-                // Способ 1: Относительный путь (рекомендуется)
-                string videoPath = System.IO.Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "Resources",
-                    "1_2.mp4");
-
-                // Способ 2: Если добавили как ресурс
-                // string videoPath = "pack://application:,,,/Resources/1_2.mp4";
-
-                if (System.IO.File.Exists(videoPath))
+                string videoPath = FindVideoFile();
+                if (videoPath != null)
                 {
-                    MediaPlayer.Source = new Uri(videoPath, UriKind.RelativeOrAbsolute);
-                    MediaPlayer.Play();
+                    PlayVideo(videoPath);
                 }
                 else
                 {
-                    ShowMainWindow(); // Если видео не найдено
+                    SafeShowMainWindow();
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                ShowMainWindow(); // При ошибках загрузки
+                MessageBox.Show($"Ошибка загрузки видео: {ex.Message}");
+                SafeShowMainWindow();
             }
         }
-        private void MediaPlayer_MediaEnded(object sender, RoutedEventArgs e)
+
+        private string? FindVideoFile()
         {
-            ShowMainWindow();
+            var paths = new[]
+            {
+                Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "1_2.mp4"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "1_2.mp4")
+            };
+
+            foreach (var path in paths)
+            {
+                if (File.Exists(path))
+                {
+                    return path;
+                }
+            }
+            return null;
         }
 
-        private void ShowMainWindow()
+        private void PlayVideo(string path)
         {
+            _media = new Media(_libVlc, path);
+            MediaPlayer.MediaPlayer = new LibVLCSharp.Shared.MediaPlayer(_libVlc)
+            {
+                EnableHardwareDecoding = true,
+                EnableKeyInput = false,
+                EnableMouseInput = false
+            };
+
+            MediaPlayer.MediaPlayer.EndReached += (s, e) =>
+                Dispatcher.BeginInvoke(new Action(SafeShowMainWindow), DispatcherPriority.Background);
+
+            MediaPlayer.MediaPlayer.Play(_media);
+        }
+
+        private void SafeShowMainWindow()
+        {
+            if (_isClosing) return;
+
+            _isClosing = true;
             var mainWindow = new MainWindow();
-            mainWindow.Show();
-            this.Close();
+
+            // Даем время на инициализацию нового окна
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                mainWindow.Show();
+                Close();
+            }), DispatcherPriority.ApplicationIdle);
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _isClosing = true;
+
+            // Очистка в правильном порядке
+            if (MediaPlayer.MediaPlayer != null)
+            {
+                MediaPlayer.MediaPlayer.Stop();
+                MediaPlayer.MediaPlayer.Dispose();
+            }
+
+            _media?.Dispose();
+            _libVlc?.Dispose();
+
+            base.OnClosed(e);
+
+            // Принудительный сбор мусора для освобождения ресурсов
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
         }
     }
 }
