@@ -1,0 +1,12 @@
+# Временные файлы сборки
+bin/
+obj/
+
+# Пользовательские файлы Visual Studio
+*.user
+*.suo
+*.userprefs
+
+# Кэш NuGet
+.nuget/
+packages/
