@@ -1,0 +1,26 @@
+20:03:15:883 [ALWAYS]	GUDE Logging Started
+20:03:15:886 [INFO]	SqliteResumeCache::SqliteResumeCache basedirectory is null/empty
+20:03:15:886 [ERROR]	SqliteResumeCache::CreateSqliteResumeCache creating resume cache pointer failure
+20:03:15:886 [ERROR]	Initialize resume cache pointer failure
+20:03:15:887 [INFO]	gude policy POLICY_USER limit (2,2,1) chunk 2097152, chunking (UL 0 DL 1), resXfer 1, adapt 0, NSURL 0, timeout 86400 
+20:03:15:887 [INFO]	Initialized -- gude-lib version: v0.12.1 app: gude
+20:03:22:289 [WARN]	Ignoring attempt to reinit logging to \gude at level 4 retaining 3 days of logs
+20:03:22:289 [INFO]	SqliteResumeCache::SqliteResumeCache basedirectory is null/empty
+20:03:22:291 [ERROR]	SqliteResumeCache::CreateSqliteResumeCache creating resume cache pointer failure
+20:03:22:291 [ERROR]	Initialize resume cache pointer failure
+20:03:22:292 [INFO]	gude policy POLICY_USER limit (4,4,1) chunk 2097152, chunking (UL 0 DL 1), resXfer 1, adapt 0, NSURL 1, timeout 86400 
+20:03:22:292 [INFO]	Initialized -- gude-lib version: v0.12.1 app: gude
+20:03:22:302 [WARN]	Request Failed. ErrorCode: 112029 errorMessage: Platform Status, Send Request Failed. WinHTTP Cannot Connect. last error code = 12029 
+20:21:04:138 [ALWAYS]	GUDE Logging Started
+20:21:04:142 [INFO]	SqliteResumeCache::SqliteResumeCache basedirectory is null/empty
+20:21:04:143 [ERROR]	SqliteResumeCache::CreateSqliteResumeCache creating resume cache pointer failure
+20:21:04:143 [ERROR]	Initialize resume cache pointer failure
+20:21:04:143 [INFO]	gude policy POLICY_USER limit (2,2,1) chunk 2097152, chunking (UL 0 DL 1), resXfer 1, adapt 0, NSURL 0, timeout 86400 
+20:21:04:144 [INFO]	Initialized -- gude-lib version: v0.12.1 app: gude
+20:21:10:429 [WARN]	Ignoring attempt to reinit logging to \gude at level 4 retaining 3 days of logs
+20:21:10:431 [INFO]	SqliteResumeCache::SqliteResumeCache basedirectory is null/empty
+20:21:10:431 [ERROR]	SqliteResumeCache::CreateSqliteResumeCache creating resume cache pointer failure
+20:21:10:432 [ERROR]	Initialize resume cache pointer failure
+20:21:10:433 [INFO]	gude policy POLICY_USER limit (4,4,1) chunk 2097152, chunking (UL 0 DL 1), resXfer 1, adapt 0, NSURL 1, timeout 86400 
+20:21:10:433 [INFO]	Initialized -- gude-lib version: v0.12.1 app: gude
+20:21:10:442 [WARN]	Request Failed. ErrorCode: 112029 errorMessage: Platform Status, Send Request Failed. WinHTTP Cannot Connect. last error code = 12029 
