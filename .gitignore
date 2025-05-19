@@ -10,3 +10,6 @@ obj/
 # Кэш NuGet
 .nuget/
 packages/
+
+# Кэш и настройки Visual Studio
+.vs/
