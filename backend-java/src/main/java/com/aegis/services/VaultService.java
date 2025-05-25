@@ -1,0 +1,68 @@
+package com.aegis.services;
+
+import com.aegis.models.VaultEntry;
+import com.aegis.repositories.VaultEntryRepository;
+import com.aegis.util.CryptoUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class VaultService {
+    private static final Logger logger = LoggerFactory.getLogger(VaultService.class);
+
+    @Autowired
+    private VaultEntryRepository vaultEntryRepository;
+
+    @Transactional
+    public VaultEntry saveWithEncryption(VaultEntry entry, byte[] masterKey) {
+        try {
+            if (masterKey == null || masterKey.length != 32) {
+                throw new IllegalArgumentException("Master key должен быть 32 байта!");
+            }
+            if (entry.getPasswordPlain() != null) {
+                logger.info("Encrypting password for entry titled: {}", entry.getTitle());
+                byte[] encryptedPassword = CryptoUtils.encryptWithKey(
+                        entry.getPasswordPlain().getBytes(StandardCharsets.UTF_8), masterKey);
+                entry.setPasswordEncrypted(encryptedPassword); // Устанавливаем напрямую байты
+                entry.setPasswordPlain(null);
+            } else if (entry.getPasswordEncrypted() == null) {
+                throw new IllegalArgumentException("Не указан пароль для шифрования, и поле passwordEncrypted пустое");
+            }
+            VaultEntry saved = vaultEntryRepository.save(entry);
+            logger.info("Saved VaultEntry with id = {}", saved.getId());
+            return saved;
+        } catch (Exception e) {
+            logger.error("Error encrypting password", e);
+            throw new RuntimeException("Ошибка при шифровании пароля: " + e.getMessage(), e);
+        }
+    }
+
+    public String decryptPassword(VaultEntry entry, byte[] masterKey) throws Exception {
+        if (entry.getPasswordEncrypted() == null) return null;
+        byte[] decryptedBytes = CryptoUtils.decryptWithKey(entry.getPasswordEncrypted(), masterKey);
+        return new String(decryptedBytes, StandardCharsets.UTF_8);
+    }
+
+    public List<VaultEntry> findByUserId(Long userId) {
+        return vaultEntryRepository.findByUserIdWithUser(userId);
+    }
+
+    public Optional<VaultEntry> findById(Long id) {
+        return vaultEntryRepository.findByIdWithUser(id);
+    }
+
+    public void deleteById(Long id) {
+        vaultEntryRepository.deleteById(id);
+    }
+
+    public List<VaultEntry> findAll() {
+        return vaultEntryRepository.findAll();
+    }
+}
