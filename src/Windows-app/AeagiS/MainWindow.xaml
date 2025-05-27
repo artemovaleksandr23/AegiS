@@ -35,7 +35,7 @@
         <!-- Скругленный фон -->
         <Border CornerRadius="28" 
         Background="#4C4A4B"
-        Margin="30,125,30,177"
+        Margin="30,125,30,161"
         Padding="15">
         </Border>
 
