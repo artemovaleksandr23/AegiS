@@ -13,3 +13,7 @@ packages/
 
 # Кэш и настройки Visual Studio
 .vs/
+
+# Какая-то херь 
+AegIS.jpg:Zone.Identifier
+*:Zone.Identifier
