@@ -7,6 +7,7 @@ import com.aegis.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import java.util.List;
 
 @RestController
@@ -20,8 +21,7 @@ public class DeviceController {
     private UserService userService;
 
     @PostMapping
-    public Device createDevice(@RequestBody Device device) {
-        // Проверка на наличие userId
+    public Device createDevice(@RequestBody Device device, HttpServletRequest request) {
         if (device.getUser() == null || device.getUser().getId() == null) {
             throw new RuntimeException("User ID is missing or invalid");
         }
@@ -30,6 +30,14 @@ public class DeviceController {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         device.setUser(user);
+
+        String userAgent = request.getHeader("User-Agent");
+        if (userAgent != null) {
+            String deviceName = parseUserAgent(userAgent);
+            device.setDeviceName(deviceName);
+        } else {
+            device.setDeviceName("Unknown Device");
+        }
 
         return deviceService.save(device);
     }
@@ -53,5 +61,21 @@ public class DeviceController {
     @GetMapping("/user/{userId}")
     public List<Device> getDevicesByUserId(@PathVariable Long userId) {
         return deviceService.findByUserId(userId);
+    }
+
+    private String parseUserAgent(String userAgent) {
+        if (userAgent.contains("Windows")) {
+            return "Computer (Windows)";
+        } else if (userAgent.contains("Macintosh")) {
+            return "Computer (Mac OS)";
+        } else if (userAgent.contains("Android")) {
+            return "Mobile (Android)";
+        } else if (userAgent.contains("iPhone")) {
+            return "Mobile (iPhone)";
+        } else if (userAgent.contains("iPad")) {
+            return "Tablet (iPad)";
+        } else {
+            return "Unknown Device";
+        }
     }
 }
