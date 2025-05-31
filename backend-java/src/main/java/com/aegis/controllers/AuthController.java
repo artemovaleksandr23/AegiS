@@ -6,6 +6,8 @@ import com.aegis.util.CryptoUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,15 +28,15 @@ public class AuthController {
     private PasswordEncoder passwordEncoder;
 
     @PostMapping("/register")
-    public String register(@RequestBody User user) {
+    public ResponseEntity<?> register(@RequestBody User user) {
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
-            return "Email already registered";
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Email already registered");
         }
 
         try {
-            String rawPassword = user.getPlainPassword();  // правильное поле с незашифрованным паролем
+            String rawPassword = user.getPlainPassword();
             if (rawPassword == null || rawPassword.isEmpty()) {
-                return "Password cannot be empty";
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Password cannot be empty");
             }
             String encodedPassword = passwordEncoder.encode(rawPassword);
             user.setPasswordHash(encodedPassword);
@@ -44,16 +46,16 @@ public class AuthController {
             user.setMasterKeyEncrypted(encryptedMasterKey);
 
             userRepository.save(user);
-            return "Registration successful";
+            return ResponseEntity.ok("Registration successful");
 
         } catch (Exception e) {
             logger.error("Error during user registration", e);
-            return "Registration failed: " + e.getMessage();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Registration failed: " + e.getMessage());
         }
     }
 
     @PostMapping("/login")
-    public Map<String, String> login(@RequestBody User loginRequest) {
+    public ResponseEntity<?> login(@RequestBody User loginRequest) {
         Optional<User> userOpt = userRepository.findByEmail(loginRequest.getEmail());
         Map<String, String> response = new HashMap<>();
 
@@ -68,16 +70,14 @@ public class AuthController {
                     response.put("message", "Login successful");
                     response.put("userId", user.getId().toString());
                     response.put("masterKeyBase64", masterKeyBase64);
-                    return response;
+                    return ResponseEntity.ok(response);
                 } catch (Exception e) {
                     logger.error("Failed to decrypt masterKey on login", e);
-                    response.put("message", "Login failed: error decrypting master key");
-                    return response;
+                    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                            .body("Login failed: error decrypting master key");
                 }
             }
         }
-        response.put("message", "Invalid email or password");
-        return response;
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid email or password");
     }
 }
-
