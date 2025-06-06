@@ -8,6 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -32,12 +37,16 @@ public class DeviceController {
         device.setUser(user);
 
         String userAgent = request.getHeader("User-Agent");
+        String ipAddress = request.getRemoteAddr();
+
         if (userAgent != null) {
             String deviceName = parseUserAgent(userAgent);
             device.setDeviceName(deviceName);
         } else {
             device.setDeviceName("Unknown Device");
         }
+
+        device.setDeviceToken(generateDeviceToken(userAgent, ipAddress));
 
         return deviceService.save(device);
     }
@@ -77,5 +86,27 @@ public class DeviceController {
         } else {
             return "Unknown Device";
         }
+    }
+
+    private String generateDeviceToken(String userAgent, String ip) {
+        String input = (userAgent != null ? userAgent : "") + ip + Instant.now().toString();
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(input.getBytes(StandardCharsets.UTF_8));
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : hash) {
+                hexString.append(String.format("%02x", b));
+            }
+            return hexString.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("Error generating device token", e);
+        }
+    }
+    @PatchMapping("/{id}/sync")
+    public Device updateLastSyncTime(@PathVariable Long id) {
+        Device device = deviceService.findById(id)
+                .orElseThrow(() -> new RuntimeException("Device not found"));
+        device.setLastSyncTime(LocalDateTime.now());
+        return deviceService.save(device);
     }
 }
