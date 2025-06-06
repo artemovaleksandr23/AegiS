@@ -223,11 +223,11 @@
 		{
 			"name": "http://localhost:8080/api/devices/1/sync",
 			"request": {
-				"method": "PATCH",
+				"method": "POST",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "",
+					"raw": "{\r\n  \"lastSyncTime\": \"2025-06-06T23:35:27.127070371\"\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -235,7 +235,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/api/devices/1/sync",
+					"raw": "http://localhost:8080/api/devices/4/sync",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -244,7 +244,7 @@
 					"path": [
 						"api",
 						"devices",
-						"1",
+						"4",
 						"sync"
 					]
 				}
@@ -261,7 +261,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"user\": { \"id\": 1 },\r\n  \"vaultEntry\": { \"id\": 1 },\r\n  \"operationType\": \"DELETE\",\r\n  \"syncStatus\": \"PENDING\"\r\n}\r\n",
+					"raw": "{\r\n  \"user\": { \"id\": 1 },\r\n  \"vaultEntry\": { \"id\": 3 },\r\n  \"operationType\": \"UPDATE\",\r\n  \"syncStatus\": \"PENDING\"\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -340,7 +340,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/api/vault/user/1",
+					"raw": "http://localhost:8080/api/vault/user/6",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -350,7 +350,7 @@
 						"api",
 						"vault",
 						"user",
-						"1"
+						"6"
 					]
 				}
 			},
@@ -491,6 +491,48 @@
 						"api",
 						"vault",
 						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/sync",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Master-Key",
+						"value": "0bQPvIxRy03z3dtUVHhCLnPOPAsTYwV8Ojc32L6Mads=",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n  {\r\n    \"operationType\": \"INSERT\",\r\n    \"vaultEntry\": {\r\n      \"id\": null,\r\n      \"user\": {\r\n        \"id\": 1\r\n      },\r\n      \"data\": \"Encrypted data here\",\r\n      \"plainPassword\": \"emailPassword2\",\r\n      \"otherField\": \"value\"\r\n    }\r\n  },\r\n  {\r\n    \"operationType\": \"DELETE\",\r\n    \"vaultEntry\": {\r\n      \"id\": 7,\r\n      \"user\": {\r\n        \"id\": 1\r\n      }\r\n    }\r\n  }\r\n]\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/sync",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"sync"
+					],
+					"query": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"disabled": true
+						}
 					]
 				}
 			},
