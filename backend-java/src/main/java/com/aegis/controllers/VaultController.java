@@ -4,9 +4,11 @@ import com.aegis.models.User;
 import com.aegis.models.VaultEntry;
 import com.aegis.repositories.UserRepository;
 import com.aegis.services.VaultService;
+import com.aegis.util.CryptoUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
 
@@ -21,8 +23,7 @@ public class VaultController {
     private UserRepository userRepository;
 
     @PostMapping
-    public VaultEntry createVaultEntry(@RequestBody VaultRequest request) {
-        byte[] masterKey = Base64.getDecoder().decode(request.getMasterKeyBase64());
+    public VaultEntry createVaultEntry(@RequestBody VaultRequest request) throws Exception {
         VaultEntry entry = request.getEntry();
 
         if (entry.getUser() == null || entry.getUser().getId() == null) {
@@ -30,11 +31,17 @@ public class VaultController {
         }
 
         User user = userRepository.findById(entry.getUser().getId())
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + entry.getUser().getId()));
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        byte[] decryptedMasterKey = CryptoUtils.decryptMasterKey(user.getMasterKeyEncrypted(), request.getPassword());
+        byte[] masterKeyFromRequest = Base64.getDecoder().decode(request.getMasterKeyBase64());
+
+        if (!Arrays.equals(decryptedMasterKey, masterKeyFromRequest)) {
+            throw new RuntimeException("Master key does not match the user");
+        }
 
         entry.setUser(user);
-
-        return vaultService.saveWithEncryption(entry, masterKey);
+        return vaultService.saveWithEncryption(entry, masterKeyFromRequest);
     }
 
     @PutMapping("/{id}")
@@ -148,6 +155,16 @@ public class VaultController {
     public static class VaultRequest {
         private VaultEntry entry;
         private String masterKeyBase64;
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
+
+        private String password;
 
         public VaultEntry getEntry() {
             return entry;
