@@ -15,7 +15,10 @@ public class Device {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    @Column(name = "device_name")
     private String deviceName;
+
+    @Column(name = "device_token")
     private String deviceToken;
 
     @Column(name = "last_sync_time")
