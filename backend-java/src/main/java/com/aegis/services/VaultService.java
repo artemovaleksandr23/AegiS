@@ -44,6 +44,15 @@ public class VaultService {
         }
     }
 
+    @Transactional
+    public VaultEntry update(VaultEntry entry) {
+        if (entry.getId() == null) {
+            throw new IllegalArgumentException("ID не может быть null при обновлении");
+        }
+        logger.info("Updating VaultEntry with id = {}", entry.getId());
+        return vaultEntryRepository.save(entry);
+    }
+
     public String decryptPassword(VaultEntry entry, byte[] masterKey) throws Exception {
         if (entry.getPasswordEncrypted() == null) return null;
         byte[] decryptedBytes = CryptoUtils.decryptWithKey(entry.getPasswordEncrypted(), masterKey);
