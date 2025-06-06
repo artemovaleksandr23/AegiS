@@ -13,7 +13,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"username\": \"testuser\",\r\n  \"email\": \"testuser@example.com\",\r\n  \"plainPassword\": \"testPass123\"\r\n}\r\n",
+					"raw": "{\r\n  \"username\": \"testuser2\",\r\n  \"email\": \"testuser2@example.com\",\r\n  \"plainPassword\": \"testPass456\"\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -43,7 +43,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"email\": \"testuser@example.com\",\r\n  \"plainPassword\": \"testPass123\"\r\n}\r\n",
+					"raw": "{\r\n  \"email\": \"testuser2@example.com\",\r\n  \"plainPassword\": \"testPass456\"\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -123,7 +123,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"masterKeyBase64\": \"Y2/AbnjanmLc/4aDf30doIp0C51lfxKTgN7iQdKRnmM=\",\r\n  \"entry\": {\r\n    \"title\": \"Email Account\",\r\n    \"username\": \"alice.email\",\r\n    \"plainPassword\": \"abobaemailPassword123\",\r\n    \"url\": \"https://mail.example.com\",\r\n    \"notes\": \"My email password\",\r\n    \"user\": {\r\n      \"id\": 1\r\n    }\r\n  }\r\n}\r\n",
+					"raw": "{\r\n  \"password\": \"testPass456\",\r\n  \"masterKeyBase64\": \"0bQPvIxRy03z3dtUVHhCLnPOPAsTYwV8Ojc32L6Mads=\",\r\n\r\n  \"entry\": {\r\n    \"title\": \"Email Account\",\r\n    \"username\": \"bob.email\",\r\n    \"plainPassword\": \"emailPassword2\",\r\n    \"url\": \"https://mail.example.com\",\r\n    \"notes\": \"Bob's email password\",\r\n    \"user\": {\r\n      \"id\": 1\r\n    }\r\n  }\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -152,7 +152,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"masterKeyBase64\": \"ld1QN5/zyWVpnhQbZg2fvSz1jxRqoqNiFU4ZjcFbxdM=\"\r\n}",
+					"raw": "{\r\n    \"masterKeyBase64\": \"ePWjU8FCcyA1fu3hD1Ji44Uid+10ZTFcPDjOo2JbrjM=\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -160,7 +160,7 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/api/vault/1/decrypt",
+					"raw": "http://localhost:8080/api/vault/2/decrypt",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -169,7 +169,7 @@
 					"path": [
 						"api",
 						"vault",
-						"1",
+						"2",
 						"decrypt"
 					]
 				}
@@ -183,10 +183,22 @@
 					"type": "noauth"
 				},
 				"method": "POST",
-				"header": [],
+				"header": [
+					{
+						"key": "User-Agent",
+						"value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"user\": {\r\n    \"id\": 1\r\n  },\r\n  \"deviceName\": \"Pixel 7\",\r\n  \"deviceToken\": \"your-device-token\",\r\n  \"lastSyncTime\": \"2025-05-09T20:50:12\"\r\n}",
+					"raw": "{\r\n  \"user\": {\r\n    \"id\": 1\r\n  }\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -209,6 +221,37 @@
 			"response": []
 		},
 		{
+			"name": "http://localhost:8080/api/devices/1/sync",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/devices/1/sync",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"devices",
+						"1",
+						"sync"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "syncqueue",
 			"request": {
 				"auth": {
@@ -218,7 +261,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"user\": { \"id\": 1 },\r\n  \"vaultEntry\": { \"id\": 1 },\r\n  \"operationType\": \"INSERT\",\r\n  \"syncStatus\": \"PENDING\"\r\n}\r\n",
+					"raw": "{\r\n  \"user\": { \"id\": 1 },\r\n  \"vaultEntry\": { \"id\": 1 },\r\n  \"operationType\": \"DELETE\",\r\n  \"syncStatus\": \"PENDING\"\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -326,7 +369,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"user\": {\r\n    \"id\": 15\r\n  },\r\n  \"deviceName\": \"Pixel 7\",\r\n  \"deviceToken\": \"your-device-token\",\r\n  \"lastSyncTime\": \"2025-05-09T20:50:12\"\r\n}",
+					"raw": "{\r\n  \"user\": {\r\n    \"id\": 1\r\n  }\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -381,6 +424,72 @@
 						"api",
 						"sync-queue",
 						"user",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/vault/1",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"password\": \"testPass123\",\r\n  \"masterKeyBase64\": \"vBrdGk/8niLdZYjK/Nv+WHtLhEzT8K9JOJ3FzI1nn5E=\",\r\n  \"entry\": {\r\n    \"title\": \"VK Account\",\r\n    \"username\": \"alice.email\",\r\n    \"plainPassword\": \"abobaemailPassword123\",\r\n    \"url\": \"https://mail.example.com\",\r\n    \"notes\": \"My email password\",\r\n    \"user\": {\r\n      \"id\": 1\r\n    }\r\n  }\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/vault/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"vault",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/api/vault/1",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"password\": \"testPass123\",\r\n  \"masterKeyBase64\": \"vBrdGk/8niLdZYjK/Nv+WHtLhEzT8K9JOJ3FzI1nn5E=\",\r\n  \"entry\": {\r\n    \"title\": \"VK Account\",\r\n    \"username\": \"alice.email\",\r\n    \"plainPassword\": \"abobaemailPassword123\",\r\n    \"url\": \"https://mail.example.com\",\r\n    \"notes\": \"My email password\",\r\n    \"user\": {\r\n      \"id\": 1\r\n    }\r\n  }\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/vault/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"vault",
 						"1"
 					]
 				}
