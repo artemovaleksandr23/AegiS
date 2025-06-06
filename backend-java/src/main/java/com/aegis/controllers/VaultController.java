@@ -1,5 +1,8 @@
 package com.aegis.controllers;
 
+import com.aegis.dto.DecryptRequest;
+import com.aegis.dto.DecryptResponse;
+import com.aegis.dto.VaultRequest;
 import com.aegis.models.User;
 import com.aegis.models.VaultEntry;
 import com.aegis.repositories.UserRepository;
@@ -90,7 +93,6 @@ public class VaultController {
         vaultService.deleteById(id);
     }
 
-
     @PostMapping("/{id}/decrypt")
     public DecryptResponse decryptPasswordPost(@PathVariable Long id, @RequestBody DecryptRequest request) {
         try {
@@ -101,85 +103,6 @@ public class VaultController {
             return new DecryptResponse("success", password, null);
         } catch (Exception e) {
             return new DecryptResponse("error", null, e.getMessage());
-        }
-    }
-
-    public static class DecryptRequest {
-        private String masterKeyBase64;
-
-        public String getMasterKeyBase64() {
-            return masterKeyBase64;
-        }
-
-        public void setMasterKeyBase64(String masterKeyBase64) {
-            this.masterKeyBase64 = masterKeyBase64;
-        }
-    }
-
-    public static class DecryptResponse {
-        private String status;
-        private String password;
-        private String message;
-
-        public DecryptResponse(String status, String password, String message) {
-            this.status = status;
-            this.password = password;
-            this.message = message;
-        }
-
-        public String getStatus() {
-            return status;
-        }
-
-        public void setStatus(String status) {
-            this.status = status;
-        }
-
-        public String getPassword() {
-            return password;
-        }
-
-        public void setPassword(String password) {
-            this.password = password;
-        }
-
-        public String getMessage() {
-            return message;
-        }
-
-        public void setMessage(String message) {
-            this.message = message;
-        }
-    }
-
-    public static class VaultRequest {
-        private VaultEntry entry;
-        private String masterKeyBase64;
-
-        public String getPassword() {
-            return password;
-        }
-
-        public void setPassword(String password) {
-            this.password = password;
-        }
-
-        private String password;
-
-        public VaultEntry getEntry() {
-            return entry;
-        }
-
-        public void setEntry(VaultEntry entry) {
-            this.entry = entry;
-        }
-
-        public String getMasterKeyBase64() {
-            return masterKeyBase64;
-        }
-
-        public void setMasterKeyBase64(String masterKeyBase64) {
-            this.masterKeyBase64 = masterKeyBase64;
         }
     }
 }
