@@ -13,6 +13,7 @@
     <None Remove="Icons\158776.png" />
     <None Remove="Icons\77682.png" />
     <None Remove="Icons\archive.png" />
+    <None Remove="Icons\BGBORD.png" />
     <None Remove="Icons\remember.png" />
     <None Remove="Icons\settings.png" />
     <None Remove="Resources\1_2.mp4" />
@@ -21,6 +22,9 @@
 
   <ItemGroup>
     <Content Include="Icons\158776.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Icons\BGBORD.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\1_2.mp4">
