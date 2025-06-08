@@ -66,4 +66,8 @@ public class SyncQueueController {
     public List<SyncQueue> getSyncQueueByUserId(@PathVariable Long userId) {
         return syncQueueService.findByUserId(userId);
     }
+    @DeleteMapping("/clear/{userId}")
+    public void clearSyncQueueForUser(@PathVariable Long userId) {
+        syncQueueService.clearByUserId(userId);
+    }
 }

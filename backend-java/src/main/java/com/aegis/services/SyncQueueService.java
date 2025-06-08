@@ -99,4 +99,8 @@ public class SyncQueueService {
             syncQueueRepository.save(existing);
         }
     }
+    public void clearByUserId(Long userId) {
+        List<SyncQueue> queue = syncQueueRepository.findByUserId(userId);
+        syncQueueRepository.deleteAll(queue);
+    }
 }
