@@ -13,3 +13,4 @@ packages/
 
 # Кэш и настройки Visual Studio
 .vs/
+password_manager.db
