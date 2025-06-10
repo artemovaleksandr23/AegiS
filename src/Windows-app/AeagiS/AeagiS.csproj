@@ -9,15 +9,46 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Icons\1159725.png" />
+    <None Remove="Icons\158776.png" />
+    <None Remove="Icons\77682.png" />
+    <None Remove="Icons\archive.png" />
+    <None Remove="Icons\BGBORD.png" />
+    <None Remove="Icons\remember.png" />
+    <None Remove="Icons\settings.png" />
     <None Remove="Resources\1_2.mp4" />
     <None Remove="Resources\1_2.wmv" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Icons\158776.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Icons\BGBORD.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\1_2.mp4">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\1_2.wmv">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Icons\1159725.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Icons\77682.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Icons\archive.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Icons\remember.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Icons\settings.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
