@@ -11,20 +11,27 @@
   <ItemGroup>
     <None Remove="Icons\1159725.png" />
     <None Remove="Icons\158776.png" />
-    <None Remove="Icons\77682.png" />
-    <None Remove="Icons\archive.png" />
-    <None Remove="Icons\BGBORD.png" />
-    <None Remove="Icons\remember.png" />
-    <None Remove="Icons\settings.png" />
+    <None Remove="Icons\5d25cf904fb50591ed57f426e0f376b2.png" />
+    <None Remove="Icons\AegISMini.png" />
+    <None Remove="Icons\photo_2025-06-10_22-51-45.jpg" />
     <None Remove="Resources\1_2.mp4" />
     <None Remove="Resources\1_2.wmv" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Icons\1159725.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Icons\158776.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Icons\BGBORD.png">
+    <Content Include="Icons\5d25cf904fb50591ed57f426e0f376b2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Icons\AegISMini.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Icons\photo_2025-06-10_22-51-45.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\1_2.mp4">
@@ -36,27 +43,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Icons\1159725.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Icons\77682.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Icons\archive.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Icons\remember.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Icons\settings.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="LibVLCSharp" Version="3.9.2" />
     <PackageReference Include="LibVLCSharp.WPF" Version="3.9.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.4" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.21" />
     <PackageReference Include="VLC.DotNet" Version="3.1.0" />
     <PackageReference Include="Vlc.DotNet.Core" Version="3.1.0" />

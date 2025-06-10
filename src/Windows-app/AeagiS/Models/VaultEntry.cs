@@ -1,22 +1,48 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AeagiS.Models;
+using System.Text.Json.Serialization;
 
-namespace AeagiS
+namespace AeagiS.Models
 {
     public class VaultEntry
     {
+        [JsonPropertyName("id")]
         public long Id { get; set; }
-        public long UserId { get; set; }  // для связи с User
+
+        [JsonPropertyName("userId")]
+        public long UserId { get; set; }
+
+        [JsonPropertyName("user")]
+        public User User { get; set; }
+
+        [JsonPropertyName("title")]
         public string Title { get; set; }
+
+        [JsonPropertyName("username")]
         public string Username { get; set; }
-        public string PasswordEncryptedBase64 { get; set; }  // base64-кодированный пароль
+
+        [JsonPropertyName("passwordEncrypted")]
+        public string PasswordEncrypted { get; set; }
+
+        [JsonPropertyName("url")]
         public string Url { get; set; }
+
+        [JsonPropertyName("notes")]
         public string Notes { get; set; }
+
+        [JsonPropertyName("lastUsed")]
         public DateTime? LastUsed { get; set; }
+
+        [JsonPropertyName("createdAt")]
         public DateTime CreatedAt { get; set; }
+
+        [JsonPropertyName("updatedAt")]
         public DateTime UpdatedAt { get; set; }
+
+        [JsonIgnore]
+        public string PasswordDecrypted { get; set; }
+
+        [JsonPropertyName("plainPassword")]
+        public string PasswordPlain { get; set; }
     }
+
 }

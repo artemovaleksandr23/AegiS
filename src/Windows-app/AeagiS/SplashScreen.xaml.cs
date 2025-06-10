@@ -83,7 +83,7 @@ namespace AeagiS
             if (_isClosing) return;
 
             _isClosing = true;
-            var mainWindow = new MainWindow();
+            var mainWindow = new The_most_important_window();
 
             // Даем время на инициализацию нового окна
             Dispatcher.BeginInvoke(new Action(() =>

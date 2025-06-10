@@ -18,5 +18,6 @@ namespace AeagiS.DTO
 
         public OperationTypeEnum OperationType { get; set; }
         public VaultEntry VaultEntry { get; set; }
+        public string SyncStatus { get; set; }
     }
 }

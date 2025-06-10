@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AeagiS.Models
+namespace AeagiS.DTO
 {
     public class LoginResponse
     {
@@ -12,4 +12,5 @@ namespace AeagiS.Models
         public string UserId { get; set; }
         public string MasterKeyBase64 { get; set; }
     }
+
 }

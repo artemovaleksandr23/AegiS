@@ -1,18 +1,21 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace AeagiS
+namespace AeagiS.Models
 {
     public class SyncQueue
     {
         public long Id { get; set; }
-        public long UserId { get; set; }
+
+        public User User { get; set; } // Полный объект User
+
+        public VaultEntry VaultEntry { get; set; } // Полный VaultEntry
+
         public string OperationType { get; set; } // INSERT, UPDATE, DELETE
-        public string EntityType { get; set; } // Например, "VaultEntry"
-        public long EntityId { get; set; }
+
+        public string SyncStatus { get; set; } // PENDING, DONE и т.д.
+
+        public DateTime? LastAttempt { get; set; }
+
         public DateTime CreatedAt { get; set; }
     }
 }

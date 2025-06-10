@@ -1,38 +1,46 @@
-> **AegiS** - это защищенный менеджер паролей для Windows с локальным шифрованием.
+# <img src="src/UI-UX/Logo/AegIS.jpg" alt="AegiS Logo" width="100"/> AegiS - Secure Password Manager for Windows
 
-[![Статус сборки](https://img.shields.io/badge/build-passing-brightgreen)](https://git.pmik.sibsutis.ru/V.Gasan/aegis/-/pipelines)
-[![Лицензия](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+> **AegiS** - это защищенный кроссплатформенный менеджер паролей с локальным шифрованием и облачной синхронизацией. Ваши данные под надежной защитой.
+
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://git.pmik.sibsutis.ru/V.Gasan/aegis/-/pipelines)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![.NET](https://img.shields.io/badge/.NET-6.0-purple.svg)](https://dotnet.microsoft.com)
-[![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://openjdk.org)
+[![WPF](https://img.shields.io/badge/WPF-Yes-blueviolet.svg)](https://docs.microsoft.com/en-us/dotnet/desktop/wpf)
+[![SQLite](https://img.shields.io/badge/SQLite-3-green.svg)](https://sqlite.org)
 
-## 🔥 Ключевые особенности
+## 🔥 Key Features
 
 <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
   <div style="width: 48%;">
     <h3>🛡️ Безопасность</h3>
     <ul>
-      <li>Шифрование AES-256</li>
-      <li>Защита мастер-паролем</li>
-      <li>2FA аутентификация</li>
+      <li>Защита главного ключа с помощью PBKDF2</li>
+      <li>Безопасное локальное хранилище (SQLite с шифрованием)</li>
+      <li>Безопасный обмен паролями</li>
     </ul>
   </div>
   <div style="width: 48%;">
-    <h3>⚡ Функционал</h3>
+    <h3>⚡ Функциональность</h3>
     <ul>
-      <li>Автозаполнение паролей</li>
-      <li>Генератор сложных паролей</li>
-      <li>Синхронизация между устройствами</li>
+      <li>Синхронизация между устройствами через защищенный API</li>
+      <li>Безопасное хранение заметок</li>
+      <li>Автономный доступ с локальной базой данных</li>
+      <li>Автоматическое заполнение форм</li>
     </ul>
   </div>
 </div>
 
-## 🚀 Начало работы
+## 🏗️ System Architecture
 
-### Первое использование
-<div class="mermaid">
-flowchart TD
-    A["1. Запуск приложения"] --> B["2. Создание мастер-пароля"]
-    B --> C["3. Добавление паролей"]
-    C --> D["4. Использование генератора"]
-    D --> E["5. Настройка синхронизации"]
-</div>
+```mermaid
+graph TD
+    A[WPF-клиент] --> B[Локальная база данных SQLite]
+    A --> C[Серверный API]
+    B --> D[Зашифрованное хранилище]
+    C --> E[Служба аутентификации]
+    C --> F[Служба синхронизации]
+    C --> G[Служба хранилища]
+    D --> H[Шифрование]
+
+
+    

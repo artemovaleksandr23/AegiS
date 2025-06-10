@@ -1,6 +1,7 @@
-﻿using AeagiS.Services;  // ApiConfig
+﻿using AeagiS.DTO;
+using AeagiS.Models;
+using AeagiS.Services;
 using System;
-using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
@@ -8,6 +9,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using AeagiS;
+using AegiS;
+using System.Diagnostics;
 
 namespace AeagiS
 {
@@ -78,13 +82,33 @@ namespace AeagiS
 
                 if (response.IsSuccessStatusCode)
                 {
-                    var dict = JsonSerializer.Deserialize<Dictionary<string, string>>(responseBody);
-
-                    if (dict != null && dict.TryGetValue("masterKeyBase64", out string masterKey))
+                    var loginResponse = JsonSerializer.Deserialize<LoginResponse>(responseBody, new JsonSerializerOptions
                     {
-                        var mainWindowPass = new MainPasswordWindow(masterKey);
-                        mainWindowPass.Show();
-                        this.Close();
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                    // Отладочные выводы для мастер-ключа
+                    Debug.WriteLine($"[Login] MasterKeyBase64 length = {loginResponse?.MasterKeyBase64?.Length ?? 0}");
+                    Debug.WriteLine($"[Login] MasterKeyBase64 = {loginResponse?.MasterKeyBase64}");
+
+                    if (loginResponse != null && !string.IsNullOrEmpty(loginResponse.MasterKeyBase64))
+                    {
+                        if (long.TryParse(loginResponse.UserId, out long userId))
+                        {
+                            SessionManager.CurrentUserId = userId;
+                            SessionManager.MasterKeyBase64 = loginResponse.MasterKeyBase64;
+
+                            Debug.WriteLine($"[Login] SessionManager.MasterKeyBase64 length = {SessionManager.MasterKeyBase64.Length}");
+                            Debug.WriteLine($"[Login] SessionManager.MasterKeyBase64 = {SessionManager.MasterKeyBase64}");
+
+                            var mainWindowPass = new MainPasswordWindow();
+                            mainWindowPass.Show();
+                            this.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Не удалось распознать ID пользователя", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                     }
                     else
                     {
@@ -102,9 +126,10 @@ namespace AeagiS
             }
         }
 
+
         private async void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
-            string email = RegInput.Text;
+            string email = RegInput.Text.Trim();
             string password = RegPasswordInput.Password;
             string confirm = DoubleRegPasswordInput.Password;
 
@@ -147,6 +172,27 @@ namespace AeagiS
                 MessageBox.Show($"Ошибка при регистрации: {ex.Message}",
                                 "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void Exit_Click(object sender, RoutedEventArgs e)
+        {
+            // Находим предыдущее окно в коллекции открытых окон
+            var previousWindow = Application.Current.Windows.OfType<The_most_important_window>().FirstOrDefault();
+
+            if (previousWindow != null)
+            {
+                // Активируем предыдущее окно
+                previousWindow.Activate();
+            }
+            else
+            {
+                // Если предыдущее окно не найдено, создаем новое
+                previousWindow = new The_most_important_window();
+                previousWindow.Show();
+            }
+
+            // Закрываем текущее окно
+            this.Close();
         }
     }
 }

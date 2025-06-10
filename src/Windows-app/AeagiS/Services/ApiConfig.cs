@@ -8,7 +8,6 @@ namespace AeagiS.Services
 {
     public static class ApiConfig
     {
-        // Базовый URL к серверу (ngrok)
-        public static readonly string BaseUrl = "https://e3c1-62-84-97-120.ngrok-free.app";
+        public static readonly string BaseUrl = "https://69fd-62-84-97-120.ngrok-free.app";
     }
 }
