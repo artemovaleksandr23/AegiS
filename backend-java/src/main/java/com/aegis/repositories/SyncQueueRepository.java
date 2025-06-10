@@ -13,5 +13,10 @@ public interface SyncQueueRepository extends JpaRepository<SyncQueue, Long> {
 
     List<SyncQueue> findByUserIdAndCreatedAtAfterAndSyncStatus(Long userId, LocalDateTime createdAt, SyncQueue.SyncStatus status);
 
-    SyncQueue findByUserIdAndVaultEntryIdAndOperationType(Long userId, Long entryId, SyncQueue.OperationType opType);
+    List<SyncQueue> findByUserIdAndVaultEntryIdAndOperationType(Long userId, Long entryId, SyncQueue.OperationType operationType);
+
+    void deleteByVaultEntryIdAndUserId(Long vaultEntryId, Long userId);
+
+    List<SyncQueue> findByUserIdAndVaultEntryId(Long userId, Long vaultEntryId);
+
 }

@@ -24,7 +24,6 @@ public class SyncQueueService {
     @Autowired
     private VaultEntryRepository vaultEntryRepository;
 
-
     public List<SyncQueue> findAll() {
         return syncQueueRepository.findAll();
     }
@@ -39,7 +38,6 @@ public class SyncQueueService {
         }
         throw new IllegalArgumentException("User and VaultEntry cannot be null");
     }
-
 
     public void deleteById(Long id) {
         syncQueueRepository.deleteById(id);
@@ -69,14 +67,29 @@ public class SyncQueueService {
         }
         entry.setUser(user);
 
+        boolean exists = vaultEntryRepository.existsById(entry.getId());
+
         switch (change.getOperationType()) {
             case "INSERT":
-            case "UPDATE":
+                if (exists) {
+                    throw new IllegalArgumentException("Cannot insert: entry with id " + entry.getId() + " already exists");
+                }
                 vaultEntryRepository.save(entry);
                 break;
+
+            case "UPDATE":
+                if (!exists) {
+                    throw new IllegalArgumentException("Cannot update: entry with id " + entry.getId() + " does not exist");
+                }
+                vaultEntryRepository.save(entry);
+                break;
+
             case "DELETE":
                 vaultEntryRepository.deleteById(entry.getId());
+                List<SyncQueue> related = syncQueueRepository.findByUserIdAndVaultEntryId(user.getId(), entry.getId());
+                syncQueueRepository.deleteAll(related);
                 break;
+
             default:
                 throw new IllegalArgumentException("Unknown operation type: " + change.getOperationType());
         }
@@ -88,17 +101,29 @@ public class SyncQueueService {
         queueItem.setSyncStatus(SyncQueue.SyncStatus.PENDING);
         queueItem.setLastAttempt(LocalDateTime.now());
 
+        // Лог перед сохранением
+        System.out.println("Adding SyncQueue item: userId=" + user.getId() + ", entryId=" + entry.getId() + ", op=" + change.getOperationType());
+
         syncQueueRepository.save(queueItem);
     }
-    public void markAsDone(Long userId, Long entryId, String operationType) {
-        SyncQueue.OperationType opType = SyncQueue.OperationType.valueOf(operationType);
-        SyncQueue existing = syncQueueRepository.findByUserIdAndVaultEntryIdAndOperationType(userId, entryId, opType);
-        if (existing != null) {
+
+    public void markAsDone(Long userId, Long entryId) {
+        List<SyncQueue> existingList = syncQueueRepository.findByUserIdAndVaultEntryId(userId, entryId);
+
+        if (existingList.isEmpty()) {
+            System.out.println("❌ Not found in SyncQueue: userId=" + userId + ", entryId=" + entryId);
+            return;
+        }
+
+        for (SyncQueue existing : existingList) {
             existing.setSyncStatus(SyncQueue.SyncStatus.DONE);
             existing.setLastAttempt(LocalDateTime.now());
             syncQueueRepository.save(existing);
+            System.out.println("✅ Marked DONE: SyncQueueId=" + existing.getId());
         }
     }
+
+
     public void clearByUserId(Long userId) {
         List<SyncQueue> queue = syncQueueRepository.findByUserId(userId);
         syncQueueRepository.deleteAll(queue);

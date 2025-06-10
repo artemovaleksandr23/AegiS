@@ -26,4 +26,11 @@ public class SyncRequestItem {
     public void setVaultEntry(VaultEntry vaultEntry) {
         this.vaultEntry = vaultEntry;
     }
+
+    public SyncChangeDTO toChangeDTO() {
+        SyncChangeDTO dto = new SyncChangeDTO();
+        dto.setOperationType(this.getOperationType().name());
+        dto.setVaultEntry(this.getVaultEntry());
+        return dto;
+    }
 }
